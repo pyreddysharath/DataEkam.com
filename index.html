@@ -11,15 +11,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="favicons/favicon-96x96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
 <link rel="manifest" href="favicons/site.webmanifest">
-<title>Data Ekam — Free JSON, YAML, XML, CSV &amp; SQL Formatter, Converter and Diff Tool</title>
-<meta name="description" content="Format, convert and compare JSON, YAML, XML, TOML, CSV, TSV, Markdown, HTML and SQL in one free tool. Export to Excel or PDF. Everything runs in your browser, so your data is never uploaded.">
-<link rel="canonical" href="https://dataekam.com/">
-<meta name="google-site-verification" content="EAOx7rN06re2zlQZFEpnqeyl_u77aiRg7xNKgFUHhnw" />
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Data Ekam">
-<meta property="og:title" content="Data Ekam — Free JSON, YAML, XML, CSV &amp; SQL Formatter, Converter and Diff Tool">
-<meta property="og:description" content="Format, convert and compare JSON, YAML, XML, TOML, CSV, TSV, Markdown, HTML and SQL in one free tool. Export to Excel or PDF. Everything runs in your browser, so your data is never uploaded.">
-<meta property="og:url" content="https://dataekam.com/">
+<title>Data Ekam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1902,23 +1894,6 @@
     .change-counter{ max-width: 46px; font-size: 10px; }
   }
 </style>
-<style>
-  /* ---------- Footer icon labels + About panel additions ---------- */
-  .footer-icon-btn{ flex-direction:column; align-items:center; gap:4px; text-decoration:none; }
-  .footer-icon-label{ font-family:var(--sans); font-size:10px; font-weight:600; line-height:1.2; letter-spacing:0.02em; white-space:nowrap; }
-  .footer-icons{ gap:10px; }
-  .panel-about{ font-size:13px; line-height:1.6; color:var(--text); margin:0 0 8px; }
-  .panel-about strong{ font-weight:600; }
-  .panel-guides{ margin:14px 0 0; font-family:var(--sans); scroll-margin-top:10px; }
-  .panel-guides > summary{ list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--footer-active); user-select:none; -webkit-tap-highlight-color:transparent; padding:4px 0; }
-  .panel-guides > summary::-webkit-details-marker{ display:none; }
-  .panel-guides > summary svg{ width:13px; height:13px; transition:transform 0.2s ease; }
-  .panel-guides[open] > summary svg{ transform:rotate(180deg); }
-  .panel-guides ul{ list-style:none; margin:8px 0 0; padding:0; }
-  .panel-guides li{ margin:0 0 12px; font-size:13px; line-height:1.55; color:var(--muted); }
-  .panel-guides li > strong{ display:block; font-weight:600; color:var(--text); }
-  .panel-guides li span strong{ font-weight:600; color:var(--text); }
-</style>
 </head>
 <body>
 <div class="wrap">
@@ -2186,20 +2161,17 @@
           <path d="M50 50 C62 30 80 30 80 50 C80 70 62 70 50 50 Z" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M53 50 L77 50" stroke-width="5" stroke-linecap="round"/>
         </svg>
-        <span class="footer-icon-label">About</span>
       </button>
       <button id="feedbackBtn" class="footer-icon-btn" title="Feedback" aria-label="Give feedback">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
         </svg>
-        <span class="footer-icon-label">Feedback</span>
       </button>
       <button id="privacyBtn" class="footer-icon-btn" title="Privacy Policy" aria-label="Privacy policy">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/>
           <path d="M9.5 12l1.8 1.8L15 10"/>
         </svg>
-        <span class="footer-icon-label">Privacy</span>
       </button>
       <button id="cookiesFooterBtn" class="footer-icon-btn" title="Manage Cookies" aria-label="Manage cookie preferences">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2208,7 +2180,6 @@
           <circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/>
           <circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/>
         </svg>
-        <span class="footer-icon-label">Cookies</span>
       </button>
       <a href="#" id="otherSitesBtn" class="footer-icon-btn" title="Our Other Sites" aria-label="Our other sites" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2216,7 +2187,6 @@
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
         </svg>
-        <span class="footer-icon-label">Our sites</span>
       </a>
     </div>
   </footer>
@@ -2233,7 +2203,6 @@
       <button id="infoCloseBtn" class="icon-close" aria-label="Close">&times;</button>
     </div>
     <p class="pronunciation-note" id="pronunciationNote">"Data Ekam" is pronounced <strong>DAY-tuh AY-kum</strong> — "Ekam" (एकम्) is Sanskrit for "one".</p>
-    <p class="panel-about">Data Ekam is a free tool that formats, converts and compares <strong>JSON, YAML, XML, TOML, CSV, TSV, Markdown, HTML, SQL and GraphQL</strong>, with export to Excel and PDF. Everything runs in your browser, so your data is never uploaded.</p>
     <div class="format-tabs">
       <button type="button" class="format-tab active" id="washTabBtn" data-tab="wash">Format</button>
       <button type="button" class="format-tab" id="convertTabBtn" data-tab="convert">Convert</button>
@@ -2374,10 +2343,6 @@ Alice,30</pre>
     </ul>
 
     <p id="servicesFootnote" style="margin:10px 0 0; font-size:12px; color:var(--muted);">Any format can be converted to any other using the Convert menu — every conversion produces both a copyable text preview and a downloadable file. SQL and GraphQL conversions are best-effort, since they aren't natural tabular formats.</p>
-    <details class="panel-guides">
-      <summary><span>Guides</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <ul><li><strong>Choosing a config format</strong><span>Use <strong>JSON</strong> for data passed between programs, <strong>YAML</strong> for large configs edited by hand (comments allowed, indentation matters) and <strong>TOML</strong> for small, mostly flat config files.</span></li><li><strong>CSV or TSV</strong><span>CSV is what most software expects. TSV is safer when values contain commas. Cells copied from a spreadsheet are tab-separated, so treat them as TSV.</span></li><li><strong>JSON or XML</strong><span>JSON suits APIs and app data; XML suits documents and older enterprise formats. Converting XML to JSON keeps attributes as keys starting with @.</span></li><li><strong>Common JSON mistakes</strong><span>Trailing commas, single quotes, unquoted keys and comments. Format shows the line and position of the first problem.</span></li><li><strong>Common YAML mistakes</strong><span>Tabs used for indentation, uneven indentation, and unquoted values such as 3.10 being read as numbers. Quote anything ambiguous.</span></li><li><strong>CSV to JSON and back</strong><span>Every CSV value becomes text, so leading zeros are kept. Going back, nested objects become columns such as address.city.</span></li><li><strong>Using Compare</strong><span>Put the original in Data A and the new version in Data B. Step through the changes with the arrows, copy a line across with the side arrows, and see every difference listed in the table. The layout switches between side by side and top and bottom.</span></li><li><strong>Cleaner comparisons</strong><span>Format both versions the same way before comparing, and switch on Ignore spaces unless whitespace matters, as it does in YAML.</span></li><li><strong>Readable SQL</strong><span>One clause per line, one column per line and upper-case keywords. Format, then SQL, lays a query out this way.</span></li></ul>
-    </details>
   </div>
 
   <div id="feedbackPanel" class="card info-panel" style="display:none;">
@@ -2409,7 +2374,7 @@ Alice,30</pre>
       <li><strong>Advertising cookies need your consent</strong> — if Google Ads is used on this site, ad personalization and tracking cookies are only set after you accept the cookie banner. Decline and the site works exactly the same, just without personalized ads.</li>
     </ul>
     <button id="manageCookiesBtn" class="manage-cookies-btn">Manage cookie preferences</button>
-    <p style="font-size:12px; color:var(--muted); margin:12px 0 0;"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit;">View this policy as a standalone page ↗</a></p>
+    <p style="font-size:12px; color:var(--muted); margin:12px 0 0;"><a href="config/privacy.html" target="_blank" rel="noopener" style="color:inherit;">View this policy as a standalone page ↗</a></p>
   </div>
 
   <div id="cookieBanner" class="card info-panel" style="display:none;">
@@ -2705,16 +2670,15 @@ async function loadCookieBannerText(){
 // site, plus a shared intro line) so the list can be updated without touching
 // this file. Fetched once and cached; only works when the page is served over
 // http(s) — opening this file directly (file://) blocks fetch() of local JSON
-// under the browser's same-origin policy, so the panel then just says the list
-// couldn't be loaded. Sites are listed A to Z.
+// under the browser's same-origin policy, so the panel falls back to a plain
+// "visit our other sites" note with no list in that case.
 const INFO_ICON_SVG = '<svg viewBox="0 0 24 24"><g transform="skewX(-10)"><ellipse cx="12" cy="12" rx="8" ry="9" fill="none" stroke="currentColor" stroke-width="2.3"></ellipse><rect x="10.7" y="9.6" width="2.6" height="6.6" rx="0.5" fill="currentColor"></rect><rect x="8.9" y="15.4" width="6.2" height="1.7" rx="0.4" fill="currentColor"></rect><ellipse cx="12.1" cy="7.3" rx="1.5" ry="1.3" fill="currentColor"></ellipse></g></svg>';
 let otherSitesData = null;
 let otherSitesLoadFailed = false;
 
 function renderOtherSites(data){
-  otherSitesIntro.textContent = data.content || '';
-  const sites = (Array.isArray(data.sites) ? data.sites : [])
-    .slice().sort((a, b) => String(a.name || a.url).localeCompare(String(b.name || b.url), undefined, { sensitivity: 'base' }));   // A to Z
+  otherSitesIntro.textContent = data.content || "We've also built these — take a look if they seem relevant to you.";
+  const sites = Array.isArray(data.sites) ? data.sites : [];
   let html = '';
   sites.forEach((site, i) => {
     const id = 'site' + i;
@@ -2747,7 +2711,7 @@ async function loadOtherSites(){
     renderOtherSites(otherSitesData);
   } catch (e) {
     otherSitesLoadFailed = true;
-    otherSitesIntro.textContent = '';
+    otherSitesIntro.textContent = "We've also built a few other sites — take a look if they seem relevant to you.";
     otherSitesList.innerHTML = '';
     otherSitesMicroCopy.style.display = '';
     otherSitesMicroCopy.innerHTML = `<strong>Couldn't load the site list right now.</strong>`;
@@ -2797,7 +2761,7 @@ function formatFeedbackTimestamp(date){
 // TODO: paste Data Ekam's own deployed Apps Script Web App URL here (from
 // config/feedback_apps_script.gs) — left blank until then, in which case
 // feedback is simply not sent anywhere (the button still works, it's a no-op).
-const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPwZpVM9hxNnVcH_nPoFLH4pUhcsJhqQlo3IB9OwLLHgFqYvS_NLCN9aCxztz0fkK2/exec';
+const FEEDBACK_ENDPOINT = '';
 
 feedbackSubmitBtn.addEventListener('click', async () => {
   const name = feedbackName.value.trim();
@@ -2861,22 +2825,6 @@ feedbackSubmitBtn.addEventListener('click', async () => {
     updatePanelFillState();
   }, 2000);
 });
-
-// ---------- Guides (inside the About panel): bring it to the top when opened ----------
-const panelGuides = document.querySelector('.panel-guides');
-panelGuides.addEventListener('toggle', () => {
-  if (panelGuides.open) {
-    requestAnimationFrame(() => panelGuides.scrollIntoView({ block: 'start', behavior: 'smooth' }));
-  }
-});
-
-// ---------- Deep link: /#feedback opens the feedback panel ----------
-if (location.hash === '#feedback') {
-  window.addEventListener('load', () => {
-    const b = document.getElementById('feedbackBtn');
-    if (b) { b.click(); b.scrollIntoView({ block: 'center' }); }
-  });
-}
 
 // ---------- Copyright year ----------
 document.getElementById('copyrightYear').textContent = new Date().getFullYear();
@@ -5006,32 +4954,47 @@ function beautifyJson(text){
 
 // ---------- XML beautify + highlight ----------
 function beautifyXml(text){
-  let xml = text.trim();
-  // strip whitespace between tags first
-  xml = xml.replace(/>\s*</g, '><');
+  const xml = text.trim();
   let formatted = '';
   let indent = 0;
   const indentStr = '  ';
-  const tokens = xml.split(/(<[^>]+>)/).filter(t => t.length > 0);
+  // Comments and CDATA are single tokens (they may contain '<' or '>').
+  const tokens = xml.split(/(<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<[^>]+>)/).filter(t => t.length > 0);
+  const isStart = t => /^<[^!?\/]/.test(t) && !/\/>\s*$/.test(t);
+  const tagName = t => (t.match(/^<\/?\s*([^\s>\/]+)/) || [])[1];
+  const line = str => indentStr.repeat(indent) + str + '\n';
 
-  tokens.forEach(token => {
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
     if (!token.startsWith('<')) {
       const trimmedTok = token.trim();
-      if (trimmedTok) formatted += indentStr.repeat(indent) + trimmedTok + '\n';
-      return;
+      if (trimmedTok) formatted += line(trimmedTok.replace(/\s*\n\s*/g, ' '));
+      continue;
     }
     if (/^<\?/.test(token) || /^<!/.test(token)) {
-      formatted += indentStr.repeat(indent) + token + '\n';
+      formatted += line(token);
     } else if (/^<\//.test(token)) {
       indent = Math.max(0, indent - 1);
-      formatted += indentStr.repeat(indent) + token + '\n';
+      formatted += line(token);
     } else if (/\/>\s*$/.test(token)) {
-      formatted += indentStr.repeat(indent) + token + '\n';
+      formatted += line(token);
     } else {
-      formatted += indentStr.repeat(indent) + token + '\n';
-      indent++;
+      // A start tag whose only content is text (or nothing) stays on one line:
+      // <name>value</name>, never start / value / end on three lines.
+      const next = tokens[i + 1];
+      const after = tokens[i + 2];
+      if (next !== undefined && (!next.startsWith('<') || /^<!\[CDATA\[/.test(next)) && after && /^<\//.test(after) && tagName(after) === tagName(token)) {
+        formatted += line(token + next.trim().replace(/\s*\n\s*/g, ' ') + after);
+        i += 2;
+      } else if (next && /^<\//.test(next) && tagName(next) === tagName(token)) {
+        formatted += line(token + next);
+        i += 1;
+      } else {
+        formatted += line(token);
+        indent++;
+      }
     }
-  });
+  }
   formatted = formatted.trim();
 
   const escaped = escapeHtml(formatted);
