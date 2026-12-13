@@ -2354,10 +2354,6 @@ Alice,30</pre>
       <input type="text" id="feedbackName" placeholder="Your name">
     </div>
     <div class="feedback-field">
-      <label for="feedbackSystem">System</label>
-      <input type="text" id="feedbackSystem" readonly tabindex="-1" style="background:#f0f0f0;color:#666;cursor:default">
-    </div>
-    <div class="feedback-field">
       <label for="feedbackMessage">Message</label>
       <textarea id="feedbackMessage" class="feedback-textarea" rows="3" placeholder="Tell us what's on your mind"></textarea>
     </div>
@@ -2765,7 +2761,7 @@ function formatFeedbackTimestamp(date){
 // TODO: paste Data Ekam's own deployed Apps Script Web App URL here (from
 // config/feedback_apps_script.gs) — left blank until then, in which case
 // feedback is simply not sent anywhere (the button still works, it's a no-op).
-const FEEDBACK_ENDPOINT = '';
+const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPwZpVM9hxNnVcH_nPoFLH4pUhcsJhqQlo3IB9OwLLHgFqYvS_NLCN9aCxztz0fkK2/exec';
 function ayuSystemText(){
   try{
     var ua = navigator.userAgent || '', os = '', m, b = '';
@@ -2777,7 +2773,6 @@ function ayuSystemText(){
     return (b || 'Browser') + (os ? ' \u00b7 ' + os : '');
   }catch(e){ return ''; }
 }
-try{ document.getElementById('feedbackSystem').value = ayuSystemText(); }catch(e){}
 
 feedbackSubmitBtn.addEventListener('click', async () => {
   const name = feedbackName.value.trim();
