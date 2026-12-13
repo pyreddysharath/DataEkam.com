@@ -2354,6 +2354,10 @@ Alice,30</pre>
       <input type="text" id="feedbackName" placeholder="Your name">
     </div>
     <div class="feedback-field">
+      <label for="feedbackSystem">System</label>
+      <input type="text" id="feedbackSystem" readonly tabindex="-1" style="background:#f0f0f0;color:#666;cursor:default">
+    </div>
+    <div class="feedback-field">
       <label for="feedbackMessage">Message</label>
       <textarea id="feedbackMessage" class="feedback-textarea" rows="3" placeholder="Tell us what's on your mind"></textarea>
     </div>
@@ -2762,6 +2766,18 @@ function formatFeedbackTimestamp(date){
 // config/feedback_apps_script.gs) — left blank until then, in which case
 // feedback is simply not sent anywhere (the button still works, it's a no-op).
 const FEEDBACK_ENDPOINT = '';
+function ayuSystemText(){
+  try{
+    var ua = navigator.userAgent || '', os = '', m, b = '';
+    if((m = /Android ([\d.]+)/.exec(ua))) os = 'Android ' + m[1].split('.')[0];
+    else if((m = /(?:iPhone|iPad).*? OS ([\d_]+)/.exec(ua))) os = 'iOS ' + m[1].split('_')[0];
+    else if(/Windows/.test(ua)) os = 'Windows'; else if(/Mac OS X/.test(ua)) os = 'macOS'; else if(/CrOS/.test(ua)) os = 'ChromeOS'; else if(/Linux/.test(ua)) os = 'Linux';
+    var pick = function(re, name){ var x = re.exec(ua); if(x){ b = name + ' ' + x[1].split('.')[0]; return true; } return false; };
+    pick(/Edg(?:e|A|iOS)?\/([\d.]+)/, 'Edge') || pick(/OPR\/([\d.]+)/, 'Opera') || pick(/SamsungBrowser\/([\d.]+)/, 'Samsung Internet') || pick(/(?:Firefox|FxiOS)\/([\d.]+)/, 'Firefox') || pick(/(?:Chrome|CriOS)\/([\d.]+)/, 'Chrome') || pick(/Version\/([\d.]+).*Safari/, 'Safari');
+    return (b || 'Browser') + (os ? ' \u00b7 ' + os : '');
+  }catch(e){ return ''; }
+}
+try{ document.getElementById('feedbackSystem').value = ayuSystemText(); }catch(e){}
 
 feedbackSubmitBtn.addEventListener('click', async () => {
   const name = feedbackName.value.trim();
@@ -2778,6 +2794,7 @@ feedbackSubmitBtn.addEventListener('click', async () => {
   const payload = {
     Date: formatFeedbackTimestamp(new Date()),
     Website: 'DataEkam.com',
+    System: ayuSystemText(),
     Name: name,
     Message: message,
     Status: 'Open'

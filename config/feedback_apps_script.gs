@@ -6,7 +6,7 @@
  * visitor lands in one shared place (not just the visitor's own browser).
  *
  * SETUP
- *  1. Create a new Google Sheet. Add a header row: Date | Website | Name | Message | Status
+ *  1. Create a new Google Sheet. Add a header row: Date | Website | System | Name | Message | Status
  *  2. Extensions > Apps Script. Delete any starter code and paste in this
  *     entire file.
  *  3. Deploy > New deployment > select type "Web app".
@@ -35,6 +35,7 @@ function doPost(e) {
     sheet.appendRow([
       p.Date || '',
       p.Website || '',
+      p.System || '',
       p.Name || '',
       p.Message || '',
       p.Status || 'Open'
