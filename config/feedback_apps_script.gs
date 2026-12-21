@@ -1,45 +1,73 @@
 /**
- * Data Ekam — feedback Apps Script backend.
+ * feedback_apps_script.gs
  *
- * Receives each feedback submission from the site's feedback form and
- * appends it as a new row in a Google Sheet, so feedback from every
- * visitor lands in one shared place (not just the visitor's own browser).
+ * Paste this into a Google Sheet's Apps Script editor (Extensions > Apps
+ * Script), deploy it as a Web App, and point FEEDBACK_ENDPOINT in
+ * index.html at the deployment URL. Every feedback submission on
+ * the site will then also be appended as a new row here, in real time,
+ * from every visitor — not just stored in one person's browser.
  *
  * SETUP
- *  1. Create a new Google Sheet. Add a header row: Date | Website | System | Name | Message | Status
- *  2. Extensions > Apps Script. Delete any starter code and paste in this
- *     entire file.
- *  3. Deploy > New deployment > select type "Web app".
- *       - Execute as: Me
- *       - Who has access: Anyone
- *  4. Click Deploy, authorize it, then copy the Web App URL it gives you
- *     (it ends in /exec).
- *  5. Paste that URL as the value of FEEDBACK_ENDPOINT in the main HTML
- *     file's feedback-submission script.
+ * 1. Create a new Google Sheet (sheets.new).
+ * 2. In row 1, add headers:  Date | Website | System | Name | Message | Status
+ * 3. Extensions > Apps Script. Delete the placeholder code and paste
+ *    in everything below.
+ * 4. Click Deploy > New deployment.
+ *      - Click the gear icon next to "Select type" and choose "Web app".
+ *      - Description: anything, e.g. "Feedback receiver"
+ *      - Execute as: Me
+ *      - Who has access: Anyone
+ * 5. Click Deploy. The first time, Google will ask you to authorize
+ *    the script — approve it (it's your own script, acting on your
+ *    own sheet).
+ * 6. Copy the "Web app URL" shown after deploying (it ends in /exec).
+ * 7. In index.html, find:
+ *        const FEEDBACK_ENDPOINT = ...;
+ *    and set it to your deployed Web App URL.
  *
- * This deployment is specific to Data Ekam's own sheet — a different site
- * (e.g. BharatGaruda.com, IntiGuttu.com) needs its own separate deployment
- * of this same script pointed at its own sheet, never a shared one.
+ * That's it — no API keys, no billing, this runs on Google's free tier
+ * for personal Apps Script usage.
  *
- * The form on the page posts as application/x-www-form-urlencoded (not
- * JSON) specifically so the request stays a CORS "simple request" — Apps
- * Script web apps don't handle the pre-flight OPTIONS request a JSON POST
- * would trigger. doPost() below reads the fields from e.parameter to match.
+ * LIMITS (2026-12-21): the script itself cuts the name to 30 characters and the message to
+ * 300, so a request sent straight to the URL (not through the form) cannot store more. A
+ * request with no message is ignored. Text that starts with = + - @ is saved as plain text
+ * (not as a sheet formula).
+ *
+ * UPDATING AN EXISTING DEPLOYMENT: paste this over the old code, then Deploy > Manage
+ * deployments > pencil icon > Version: New version > Deploy. The /exec URL stays the same.
+ *
+ * NOTE: If you ever change the form's fields, update the `e.parameter`
+ * lookups below to match.
  */
+
+var NAME_MAX = 30, MESSAGE_MAX = 300;
+
+// Cuts to a length, removes line breaks from short fields, and stops the sheet treating text as a formula.
+function clean_(v, max, keepLines) {
+  var t = String(v == null ? '' : v).replace(/\r/g, '');
+  if (!keepLines) t = t.replace(/\n+/g, ' ');
+  t = t.trim().slice(0, max);
+  if (/^[=+\-@]/.test(t)) t = "'" + t;
+  return t;
+}
 
 function doPost(e) {
   try {
+    var p = (e && e.parameter) || {};
+    var message = clean_(p.Message, MESSAGE_MAX, true);
+    if (!message) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ignored' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    var p = (e && e.parameter) ? e.parameter : {};
+    var date = clean_(p.Date, 40) || Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd HH:mm:ss");
+    var website = clean_(p.Website, 60);
+    var system = clean_(p.System, 120);
+    var name = clean_(p.Name, NAME_MAX);
+    var status = clean_(p.Status, 20);
 
-    sheet.appendRow([
-      p.Date || '',
-      p.Website || '',
-      p.System || '',
-      p.Name || '',
-      p.Message || '',
-      p.Status || 'Open'
-    ]);
+    sheet.appendRow([date, website, system, name, message, status]);
 
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'ok' }))
@@ -51,10 +79,8 @@ function doPost(e) {
   }
 }
 
-// Lets you sanity-check the deployment URL directly in a browser — it should
-// show a small JSON status message instead of an error page.
+// Lets you sanity-check the deployment by visiting the URL directly
+// in a browser — you should see this text instead of an error page.
 function doGet(e) {
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: 'ok', message: 'Data Ekam feedback endpoint is live. POST feedback here.' }))
-    .setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput('Feedback endpoint is live. POST submissions will be appended below the header row.');
 }
