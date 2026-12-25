@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to format and validate JSON online | Data Ekam</title>
+<meta name="description" content="Learn why JSON gets minified, how to pretty-print it, and how to find the exact line where invalid JSON breaks — without uploading your data.">
+<link rel="canonical" href="https://dataekam.com/guides/format-json-online.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to format and validate JSON online">
+<meta property="og:description" content="Learn why JSON gets minified, how to pretty-print it, and how to find the exact line where invalid JSON breaks — without uploading your data.">
+<meta property="og:url" content="https://dataekam.com/guides/format-json-online.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png">
+<link rel="stylesheet" href="../guides/guides.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../" aria-label="Data Ekam home"><svg class="logo" viewBox="17 27 66 46" aria-hidden="true"><path d="M50 50 C38 30 20 30 20 50 C20 70 38 70 50 50 Z" fill="none" stroke="#4BB6E2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 50 C62 30 80 30 80 50 C80 70 62 70 50 50 Z" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 50 L77 50" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round"/></svg><span class="name"><span class="d">Data</span> <span class="e">Ekam</span></span></a>
+<nav><a href="../">Tool</a><a href="../guides/">Guides</a><a href="../guides/about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">Data Ekam</a> &rsaquo; <a href="./">Guides</a></nav>
+<article>
+<h1>How to format and validate JSON online</h1>
+<p class="lead">JSON is the format most APIs, config files and exports speak, and it is almost always delivered as one long unreadable line. This guide explains how to turn it into something you can actually read, how to spot what makes JSON invalid, and what to watch for when the data is sensitive.</p>
+<section><h2>Why JSON arrives as one long line</h2><p>Servers minify JSON on purpose. Removing spaces and line breaks makes responses smaller and faster to send, and machines do not care how it looks. The trouble starts when a person has to read it: nested objects, arrays inside arrays and long strings all blend into a single block of text.</p><p>Formatting (also called beautifying or pretty-printing) does not change the data at all. It only adds line breaks and indentation so that each key sits on its own line and each level of nesting is shifted to the right. Parsing the formatted and the minified version gives exactly the same result.</p></section><section><h2>How to format JSON with Data Ekam</h2><ol><li>Open Data Ekam and paste your JSON into the input box, or drop a <code>.json</code> file onto it.</li><li>Click <strong>Format</strong>. The app recognises the content as JSON on its own, so you rarely need to pick the type by hand.</li><li>Read the indented result in the output panel. Line numbers on the side make it easy to refer to a specific place.</li><li>Use <strong>Copy</strong> to take the result away, or <strong>Download</strong> to save it as a file.</li></ol><p>If the input is a different format, such as XML, YAML or CSV, the same Format button handles that too, which is useful when you are not sure what a response actually contains.</p></section><section><h2>The most common reasons JSON is invalid</h2><p>A JSON parser is strict. Most errors come from a handful of habits that are fine in JavaScript or other formats but not allowed in JSON:</p><ul><li><strong>Trailing commas.</strong> <code>{"a": 1,}</code> is invalid. The last item in an object or array must not be followed by a comma.</li><li><strong>Single quotes.</strong> Keys and strings must use double quotes. <code>{'name': 'Asha'}</code> will not parse.</li><li><strong>Unquoted keys.</strong> <code>{name: "Asha"}</code> is valid JavaScript but not valid JSON.</li><li><strong>Comments.</strong> JSON has no comment syntax. Lines starting with <code>//</code> or <code>/* */</code> break the parser.</li><li><strong>Special values.</strong> <code>NaN</code>, <code>Infinity</code> and <code>undefined</code> do not exist in JSON. Use <code>null</code> or a string instead.</li><li><strong>Unescaped characters.</strong> A double quote or a line break inside a string must be escaped as <code>\"</code> or <code>\n</code>.</li></ul><p>When formatting fails, Data Ekam reports the problem together with its position, so you can jump straight to the broken line instead of scanning the whole document.</p></section><section><h2>Minified, formatted and sorted: which one do you need?</h2><p>Use the formatted version when you are reading, reviewing or comparing data. Use the minified version when you are sending it over a network or embedding it in a config where size matters. If you want to compare two JSON documents, format both first so that differences in spacing do not show up as differences in content; the <a href="compare-two-files-online.html">comparison guide</a> explains how.</p></section><section><h2>Keep sensitive data out of other people&#x27;s servers</h2><p>API responses often contain tokens, customer records or internal identifiers. Many online formatters send what you paste to a server for processing. Data Ekam does all of its work inside your browser tab, so the text you paste is not uploaded. You can read more about how that works in <a href="is-online-data-formatting-safe.html">Is it safe to format data online?</a></p></section>
+<div class="cta"><p><strong>Try it yourself.</strong> Everything above works in the tool, in your browser, with no sign-up.</p><a class="btn" href="../">Open Data Ekam</a></div>
+</article>
+<aside class="related"><h2>Related guides</h2><ul><li><a href="compare-two-files-online.html">How to compare two files or texts line by line</a></li><li><a href="convert-json-to-csv-or-excel.html">Convert JSON to CSV or Excel (and back)</a></li><li><a href="is-online-data-formatting-safe.html">Is it safe to format data online?</a></li></ul></aside>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><a href="../">Data Ekam</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../guides/about.html">About</a> &middot; <a href="../privacy.html">Privacy Policy</a></p>
+<p class="small">Format, convert and compare data in your browser. Your data is never uploaded.</p>
+</div></footer>
+</body>
+</html>

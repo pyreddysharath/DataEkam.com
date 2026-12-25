@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAML vs JSON vs TOML for configuration | Data Ekam</title>
+<meta name="description" content="Compare YAML, JSON and TOML for configuration files: readability, pitfalls and how to convert between them.">
+<link rel="canonical" href="https://dataekam.com/guides/yaml-vs-json-vs-toml.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="YAML vs JSON vs TOML for configuration">
+<meta property="og:description" content="Compare YAML, JSON and TOML for configuration files: readability, pitfalls and how to convert between them.">
+<meta property="og:url" content="https://dataekam.com/guides/yaml-vs-json-vs-toml.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png">
+<link rel="stylesheet" href="../guides/guides.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../" aria-label="Data Ekam home"><svg class="logo" viewBox="17 27 66 46" aria-hidden="true"><path d="M50 50 C38 30 20 30 20 50 C20 70 38 70 50 50 Z" fill="none" stroke="#4BB6E2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 50 C62 30 80 30 80 50 C80 70 62 70 50 50 Z" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 50 L77 50" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round"/></svg><span class="name"><span class="d">Data</span> <span class="e">Ekam</span></span></a>
+<nav><a href="../">Tool</a><a href="../guides/">Guides</a><a href="../guides/about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">Data Ekam</a> &rsaquo; <a href="./">Guides</a></nav>
+<article>
+<h1>YAML vs JSON vs TOML for configuration</h1>
+<p class="lead">Configuration files come in several formats, and teams often have to convert between them. This guide compares YAML, JSON and TOML and points out what to watch for in each.</p>
+<section><h2>The same settings in three formats</h2><pre><code># YAML
+server:
+  host: example.com
+  ports: [80, 443]</code></pre><pre><code>{"server": {"host": "example.com", "ports": [80, 443]}}</code></pre><pre><code># TOML
+[server]
+host = "example.com"
+ports = [80, 443]</code></pre></section><section><h2>YAML</h2><p>YAML relies on indentation and is very readable, which is why it is common in deployment and automation tools. The cost is that whitespace is meaningful: one wrong indent changes the structure, and tabs are not allowed. YAML also guesses types, so values like <code>no</code>, <code>on</code> or <code>1e3</code> can be read as something other than the text you meant. Quote any value that must stay a string.</p></section><section><h2>JSON</h2><p>JSON is strict and unambiguous, and every language can read it. It is less pleasant to edit by hand because there are no comments and a stray comma is an error. It is a good choice for settings produced and read by programs.</p></section><section><h2>TOML</h2><p>TOML reads like an INI file with proper types. It supports comments, dates and clear sections, and it avoids the indentation trouble of YAML. It becomes awkward for deeply nested data, which is why it is popular for project metadata and small settings files rather than large nested documents.</p></section><section><h2>Choosing between them</h2><ul><li>People edit it often and want comments: TOML or YAML.</li><li>Programs generate and consume it: JSON.</li><li>Deeply nested or list-heavy data: YAML or JSON.</li><li>The tool you use dictates the format: use that one.</li></ul></section><section><h2>Converting safely</h2><p>Paste a file into Data Ekam, open <strong>Convert</strong> and pick the target format. Comments cannot be carried into JSON because it has no place for them, and YAML-only features such as anchors are expanded. Always read the result, and use the <a href="compare-two-files-online.html">comparison tool</a> if you want to confirm that the structure matches the original. Related reading: <a href="xml-vs-json.html">XML vs JSON</a>.</p></section><section><h2>Quick answers</h2><p><strong>Is YAML a superset of JSON?</strong> Practically, yes: most JSON documents are also valid YAML, which is why converting JSON to YAML is rarely a problem.</p><p><strong>Why did my value change type?</strong> YAML guesses types from how a value looks. Put quotes around anything that must remain text, such as version numbers like <code>1.10</code> or country codes.</p><p><strong>Can TOML hold a list of objects?</strong> Yes, using repeated <code>[[table]]</code> headers, though it reads less naturally than the same structure in YAML.</p></section>
+<div class="cta"><p><strong>Try it yourself.</strong> Everything above works in the tool, in your browser, with no sign-up.</p><a class="btn" href="../">Open Data Ekam</a></div>
+</article>
+<aside class="related"><h2>Related guides</h2><ul><li><a href="xml-vs-json.html">XML vs JSON: differences and when to use each</a></li><li><a href="format-json-online.html">How to format and validate JSON online</a></li><li><a href="convert-json-to-csv-or-excel.html">Convert JSON to CSV or Excel (and back)</a></li></ul></aside>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><a href="../">Data Ekam</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../guides/about.html">About</a> &middot; <a href="../privacy.html">Privacy Policy</a></p>
+<p class="small">Format, convert and compare data in your browser. Your data is never uploaded.</p>
+</div></footer>
+</body>
+</html>

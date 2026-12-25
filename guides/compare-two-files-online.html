@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to compare two files or texts line by line | Data Ekam</title>
+<meta name="description" content="A practical guide to comparing two versions of a file: how a line-by-line diff works, what the colours mean, and how to ignore whitespace noise.">
+<link rel="canonical" href="https://dataekam.com/guides/compare-two-files-online.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to compare two files or texts line by line">
+<meta property="og:description" content="A practical guide to comparing two versions of a file: how a line-by-line diff works, what the colours mean, and how to ignore whitespace noise.">
+<meta property="og:url" content="https://dataekam.com/guides/compare-two-files-online.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png">
+<link rel="stylesheet" href="../guides/guides.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../" aria-label="Data Ekam home"><svg class="logo" viewBox="17 27 66 46" aria-hidden="true"><path d="M50 50 C38 30 20 30 20 50 C20 70 38 70 50 50 Z" fill="none" stroke="#4BB6E2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 50 C62 30 80 30 80 50 C80 70 62 70 50 50 Z" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 50 L77 50" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round"/></svg><span class="name"><span class="d">Data</span> <span class="e">Ekam</span></span></a>
+<nav><a href="../">Tool</a><a href="../guides/">Guides</a><a href="../guides/about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">Data Ekam</a> &rsaquo; <a href="./">Guides</a></nav>
+<article>
+<h1>How to compare two files or texts line by line</h1>
+<p class="lead">Comparing two versions of a file is one of the most common small jobs in development, data work and documentation. This guide explains what a line-by-line comparison actually does, how to read the result, and how to avoid false differences caused by spacing.</p>
+<section><h2>What a line-by-line comparison does</h2><p>A comparison tool, usually called a diff, looks for the longest run of lines that two versions have in common and treats everything else as an addition, a removal or a change. It does not simply compare line 5 with line 5. If one new line is inserted near the top, every later line moves down by one, and a good comparison still recognises that those later lines are unchanged.</p><p>That is why a proper diff lines up matching content and leaves a gap where something exists on only one side.</p></section><section><h2>Comparing in Data Ekam</h2><ol><li>Switch to the <strong>Compare</strong> tab.</li><li>Paste or drop the first file into <strong>Data A</strong> and the second into <strong>Data B</strong>. Both boxes accept plain-text files (drop one on a box or use its attach button). For an Excel or Word file, open it on the Transform tab first and copy the text it produces.</li><li>Click <strong>Compare</strong>.</li></ol><p>After the comparison, both boxes are shown on the same rows. A line that exists on one side but not on the other leaves a red striped row opposite it, and that row has no line number, so you can see at a glance what is missing and where. Lines that were changed are highlighted on both sides.</p></section><section><h2>Moving between differences</h2><p>The up and down arrows between the two boxes jump from one difference to the next and show a counter such as &ldquo;3 of 12 changes&rdquo;. The left and right arrows copy the current change from one side to the other, which turns the tool into a quick way to merge two versions by hand. The swap button exchanges the two sides.</p><p>If you prefer a summary to a visual comparison, the <strong>Differences table</strong> lists every change in a table with the line numbers from each side.</p></section><section><h2>Ignoring noise: spaces and empty lines</h2><p>Two files can look different only because of formatting. Trailing spaces, tabs versus spaces, and extra blank lines are the usual culprits. The <strong>Ignore spaces</strong> and <strong>Ignore empty lines</strong> options remove that noise so that only real content differences remain.</p><p>For structured data such as JSON or XML, the best approach is to format both documents first, so that they follow the same layout, and then compare them. The <a href="format-json-online.html">JSON formatting guide</a> and the <a href="format-and-validate-xml.html">XML guide</a> show how.</p></section><section><h2>Typical uses</h2><ul><li>Checking what changed between two exports of the same report.</li><li>Reviewing two versions of a configuration file before deploying.</li><li>Finding out why two environments behave differently by comparing their settings.</li><li>Comparing two drafts of a document after converting them to text.</li></ul><p>Because the comparison runs in your browser, you can use it on files you would not want to paste into a website that uploads them.</p></section>
+<div class="cta"><p><strong>Try it yourself.</strong> Everything above works in the tool, in your browser, with no sign-up.</p><a class="btn" href="../">Open Data Ekam</a></div>
+</article>
+<aside class="related"><h2>Related guides</h2><ul><li><a href="format-json-online.html">How to format and validate JSON online</a></li><li><a href="format-and-validate-xml.html">How to format and check XML</a></li><li><a href="convert-word-to-pdf-without-uploading.html">Convert Word to PDF without uploading your file</a></li></ul></aside>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><a href="../">Data Ekam</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../guides/about.html">About</a> &middot; <a href="../privacy.html">Privacy Policy</a></p>
+<p class="small">Format, convert and compare data in your browser. Your data is never uploaded.</p>
+</div></footer>
+</body>
+</html>
