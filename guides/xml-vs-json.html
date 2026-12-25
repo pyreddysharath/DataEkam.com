@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XML vs JSON: differences and when to use each | Data Ekam</title>
+<meta name="description" content="A plain comparison of XML and JSON: structure, readability, size, validation and the situations where each one is the better choice.">
+<link rel="canonical" href="https://dataekam.com/guides/xml-vs-json.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="XML vs JSON: differences and when to use each">
+<meta property="og:description" content="A plain comparison of XML and JSON: structure, readability, size, validation and the situations where each one is the better choice.">
+<meta property="og:url" content="https://dataekam.com/guides/xml-vs-json.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png">
+<link rel="stylesheet" href="../guides/guides.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../" aria-label="Data Ekam home"><svg class="logo" viewBox="17 27 66 46" aria-hidden="true"><path d="M50 50 C38 30 20 30 20 50 C20 70 38 70 50 50 Z" fill="none" stroke="#4BB6E2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 50 C62 30 80 30 80 50 C80 70 62 70 50 50 Z" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 50 L77 50" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round"/></svg><span class="name"><span class="d">Data</span> <span class="e">Ekam</span></span></a>
+<nav><a href="../">Tool</a><a href="../guides/">Guides</a><a href="../guides/about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">Data Ekam</a> &rsaquo; <a href="./">Guides</a></nav>
+<article>
+<h1>XML vs JSON: differences and when to use each</h1>
+<p class="lead">XML and JSON both describe structured data, and developers regularly have to move between them. This guide compares the two formats in practical terms and explains when each is the better fit.</p>
+<section><h2>The same data in both formats</h2><p>Here is a small record written both ways.</p><pre><code>&lt;person&gt;
+  &lt;name&gt;Asha&lt;/name&gt;
+  &lt;skills&gt;
+    &lt;skill&gt;Java&lt;/skill&gt;
+    &lt;skill&gt;SQL&lt;/skill&gt;
+  &lt;/skills&gt;
+&lt;/person&gt;</code></pre><pre><code>{
+  "name": "Asha",
+  "skills": ["Java", "SQL"]
+}</code></pre><p>The JSON version is shorter because it has no closing tags and has a native array type. The XML version repeats the element name for every item.</p></section><section><h2>Key differences</h2><ul><li><strong>Data types.</strong> JSON has strings, numbers, booleans, null, arrays and objects. In XML everything is text unless a schema says otherwise.</li><li><strong>Attributes and mixed content.</strong> XML can attach attributes to elements and mix text with child elements, which makes it good for documents. JSON has no equivalent.</li><li><strong>Size.</strong> JSON is usually more compact, which matters for web APIs.</li><li><strong>Validation.</strong> XML has mature schema languages such as XSD, with namespaces and strict typing. JSON Schema exists but is a separate standard.</li><li><strong>Comments.</strong> XML allows comments. JSON does not.</li><li><strong>Tooling.</strong> Browsers and JavaScript read JSON natively. XML has strong support in enterprise tooling, document pipelines and many older integration platforms.</li></ul></section><section><h2>When XML is the better choice</h2><p>Choose XML when you need strict validation against a schema, namespaces, document-style content with mixed text and markup, or when you integrate with systems that already exchange XML, such as many enterprise, banking and publishing platforms. Data-integration and master-data tools often rely on XML for import and export for exactly these reasons.</p></section><section><h2>When JSON is the better choice</h2><p>Choose JSON for web and mobile APIs, configuration that is read by JavaScript, and any case where payload size and readability matter more than formal schemas.</p></section><section><h2>Converting between the two</h2><p>Converting is not always lossless. XML attributes, repeated elements and mixed content have no exact JSON counterpart, so converters follow conventions that you should check on your own data. In Data Ekam you can paste XML, open <strong>Convert</strong> and choose JSON (or the other way round), then look at the result before using it. If the outcome looks odd, formatting the source first makes the structure easier to inspect; see <a href="format-and-validate-xml.html">formatting XML</a> and <a href="format-json-online.html">formatting JSON</a>.</p></section><section><h2>Quick answers</h2><p><strong>Is JSON replacing XML?</strong> For web APIs, largely yes, but XML remains common in enterprise integration, publishing and configuration, so you will keep meeting both.</p><p><strong>Is one faster to parse?</strong> JSON is usually quicker and smaller, but for most documents the difference is not something you will notice.</p><p><strong>Can I keep comments when converting XML to JSON?</strong> No. JSON has nowhere to store them, so they are dropped.</p></section>
+<div class="cta"><p><strong>Try it yourself.</strong> Everything above works in the tool, in your browser, with no sign-up.</p><a class="btn" href="../">Open Data Ekam</a></div>
+</article>
+<aside class="related"><h2>Related guides</h2><ul><li><a href="format-and-validate-xml.html">How to format and check XML</a></li><li><a href="format-json-online.html">How to format and validate JSON online</a></li><li><a href="yaml-vs-json-vs-toml.html">YAML vs JSON vs TOML for configuration</a></li></ul></aside>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><a href="../">Data Ekam</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../guides/about.html">About</a> &middot; <a href="../privacy.html">Privacy Policy</a></p>
+<p class="small">Format, convert and compare data in your browser. Your data is never uploaded.</p>
+</div></footer>
+</body>
+</html>

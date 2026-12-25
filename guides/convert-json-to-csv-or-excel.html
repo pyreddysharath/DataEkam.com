@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert JSON to CSV or Excel (and back) | Data Ekam</title>
+<meta name="description" content="How to flatten JSON into rows and columns for CSV or Excel, what happens to nested data, and how to turn a table back into JSON.">
+<link rel="canonical" href="https://dataekam.com/guides/convert-json-to-csv-or-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Convert JSON to CSV or Excel (and back)">
+<meta property="og:description" content="How to flatten JSON into rows and columns for CSV or Excel, what happens to nested data, and how to turn a table back into JSON.">
+<meta property="og:url" content="https://dataekam.com/guides/convert-json-to-csv-or-excel.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png">
+<link rel="stylesheet" href="../guides/guides.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../" aria-label="Data Ekam home"><svg class="logo" viewBox="17 27 66 46" aria-hidden="true"><path d="M50 50 C38 30 20 30 20 50 C20 70 38 70 50 50 Z" fill="none" stroke="#4BB6E2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 50 C62 30 80 30 80 50 C80 70 62 70 50 50 Z" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 50 L77 50" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round"/></svg><span class="name"><span class="d">Data</span> <span class="e">Ekam</span></span></a>
+<nav><a href="../">Tool</a><a href="../guides/">Guides</a><a href="../guides/about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">Data Ekam</a> &rsaquo; <a href="./">Guides</a></nav>
+<article>
+<h1>Convert JSON to CSV or Excel (and back)</h1>
+<p class="lead">JSON is great for programs and awkward for spreadsheets, while CSV and Excel are the reverse. This guide explains how data moves between them and what to expect when the JSON is nested.</p>
+<section><h2>Why the conversion is not trivial</h2><p>A spreadsheet is a flat grid: rows and columns. JSON is a tree: objects can contain other objects and lists. To turn a tree into a grid, a converter has to decide what a row is and what to do with the nested parts.</p><p>The most reliable case is a list of similar objects, for example a list of customers where each customer has the same keys. Each object becomes a row and each key becomes a column.</p></section><section><h2>Steps in Data Ekam</h2><ol><li>Paste the JSON into the input box.</li><li>Open <strong>Convert</strong> and choose <strong>CSV</strong>, <strong>TSV</strong> or <strong>Excel (XLSX)</strong>.</li><li>For CSV and TSV, review the text result. For Excel, the result panel shows the file size and a <strong>Download</strong> button.</li></ol></section><section><h2>What happens to nested values</h2><p>Nested objects are flattened into columns whose names show the path, such as <code>address.city</code>. Lists inside a record cannot be flattened without repeating rows, so they are kept as text inside one cell. If you need one row per list item, restructure the JSON first so that the list becomes the top-level array.</p></section><section><h2>CSV details that cause trouble</h2><ul><li><strong>Quoting.</strong> A value that contains a comma, a quote or a line break must be wrapped in double quotes, and quotes inside it are doubled. Data Ekam only quotes where needed so the output stays readable.</li><li><strong>Delimiters.</strong> Some regions use semicolons instead of commas. TSV (tab-separated) avoids the problem because tabs are rare inside data.</li><li><strong>Leading zeros and long numbers.</strong> Spreadsheets may turn <code>00123</code> into <code>123</code> or show long ids in scientific notation. If that matters, check how your spreadsheet imports the column.</li></ul></section><section><h2>Going the other way</h2><p>CSV, TSV and Excel sheets can be pasted or dropped in and converted to JSON, YAML, XML, SQL inserts and more. The first row is treated as the header, and each following row becomes one record. The same Convert menu is used for all of these, so a spreadsheet export can become an API-ready JSON document in a few clicks.</p></section><section><h2>Check before you rely on it</h2><p>Always look at a converted file before it goes into another system. Compare the number of records, and spot-check a few values, especially dates and numbers. The <a href="compare-two-files-online.html">comparison tool</a> helps when you want to confirm that two exports hold the same data.</p></section>
+<div class="cta"><p><strong>Try it yourself.</strong> Everything above works in the tool, in your browser, with no sign-up.</p><a class="btn" href="../">Open Data Ekam</a></div>
+</article>
+<aside class="related"><h2>Related guides</h2><ul><li><a href="format-json-online.html">How to format and validate JSON online</a></li><li><a href="xml-vs-json.html">XML vs JSON: differences and when to use each</a></li><li><a href="yaml-vs-json-vs-toml.html">YAML vs JSON vs TOML for configuration</a></li></ul></aside>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><a href="../">Data Ekam</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../guides/about.html">About</a> &middot; <a href="../privacy.html">Privacy Policy</a></p>
+<p class="small">Format, convert and compare data in your browser. Your data is never uploaded.</p>
+</div></footer>
+</body>
+</html>

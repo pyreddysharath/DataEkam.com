@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to format and check XML | Data Ekam</title>
+<meta name="description" content="A guide to reading messy XML: what well-formed means, the most common XML errors, and how formatted output keeps values on the same line as their tags.">
+<link rel="canonical" href="https://dataekam.com/guides/format-and-validate-xml.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to format and check XML">
+<meta property="og:description" content="A guide to reading messy XML: what well-formed means, the most common XML errors, and how formatted output keeps values on the same line as their tags.">
+<meta property="og:url" content="https://dataekam.com/guides/format-and-validate-xml.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicons/favicon-32x32.png">
+<link rel="stylesheet" href="../guides/guides.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../" aria-label="Data Ekam home"><svg class="logo" viewBox="17 27 66 46" aria-hidden="true"><path d="M50 50 C38 30 20 30 20 50 C20 70 38 70 50 50 Z" fill="none" stroke="#4BB6E2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 50 C62 30 80 30 80 50 C80 70 62 70 50 50 Z" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 50 L77 50" fill="none" stroke="#7FBBB6" stroke-width="4.2" stroke-linecap="round"/></svg><span class="name"><span class="d">Data</span> <span class="e">Ekam</span></span></a>
+<nav><a href="../">Tool</a><a href="../guides/">Guides</a><a href="../guides/about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">Data Ekam</a> &rsaquo; <a href="./">Guides</a></nav>
+<article>
+<h1>How to format and check XML</h1>
+<p class="lead">XML often arrives as a single line or with inconsistent indentation, which makes mistakes hard to see. This guide explains what well-formed XML looks like, the errors that appear most often, and how formatting helps.</p>
+<section><h2>What well-formed means</h2><p>An XML document is well-formed when it follows a few simple rules: there is exactly one root element, every start tag has a matching end tag in the right order, attribute values are in quotes, and special characters are written as entities. A document that breaks these rules cannot be processed by an XML parser at all.</p></section><section><h2>Formatting XML in Data Ekam</h2><ol><li>Paste the XML, or drop an <code>.xml</code> file, into the input box.</li><li>Click <strong>Format</strong>.</li><li>Child elements are indented under their parents. Elements that only contain text, such as <code>&lt;name&gt;Asha&lt;/name&gt;</code>, stay on one line so the structure is compact and easy to scan.</li></ol><p>Comments, the XML declaration, and CDATA sections are preserved as they are.</p></section><section><h2>The errors you will meet most often</h2><ul><li><strong>Mismatched tags.</strong> <code>&lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt;</code> overlaps instead of nesting.</li><li><strong>Unescaped characters.</strong> A bare <code>&amp;</code> or <code>&lt;</code> in text must be written as <code>&amp;amp;</code> or <code>&amp;lt;</code>.</li><li><strong>More than one root.</strong> Two top-level elements side by side are not a valid document.</li><li><strong>Missing quotes on attributes.</strong> <code>id=5</code> must be <code>id="5"</code>.</li><li><strong>Wrong encoding declaration.</strong> A file saved in one encoding but declared as another shows garbled characters.</li></ul></section><section><h2>Formatting versus validating</h2><p>Formatting makes the structure visible. Validating a document against an XSD schema is a different step that checks that the right elements appear in the right order with the right types. Formatting first is still the best preparation, because most validation messages refer to a position in the file that is easier to find once the document is indented.</p></section><section><h2>After formatting</h2><p>Once the XML is readable you can convert it to JSON or CSV, or compare it with another version. See <a href="xml-vs-json.html">XML vs JSON</a> for what changes in conversion and <a href="compare-two-files-online.html">comparing two files</a> for finding what changed between two documents.</p></section><section><h2>Quick answers</h2><p><strong>Does formatting change my data?</strong> It only changes whitespace between elements. Text that sits directly inside an element is kept, and long text values are joined onto a single line.</p><p><strong>Why does my XML open in a browser but fail elsewhere?</strong> Browsers are forgiving about some details, while parsers in other tools are strict. Fix the first reported error and try again.</p><p><strong>What about very large files?</strong> Data Ekam handles typical documents comfortably in the browser; for files of many megabytes, expect it to take a moment.</p></section>
+<div class="cta"><p><strong>Try it yourself.</strong> Everything above works in the tool, in your browser, with no sign-up.</p><a class="btn" href="../">Open Data Ekam</a></div>
+</article>
+<aside class="related"><h2>Related guides</h2><ul><li><a href="xml-vs-json.html">XML vs JSON: differences and when to use each</a></li><li><a href="compare-two-files-online.html">How to compare two files or texts line by line</a></li><li><a href="format-json-online.html">How to format and validate JSON online</a></li></ul></aside>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><a href="../">Data Ekam</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../guides/about.html">About</a> &middot; <a href="../privacy.html">Privacy Policy</a></p>
+<p class="small">Format, convert and compare data in your browser. Your data is never uploaded.</p>
+</div></footer>
+</body>
+</html>

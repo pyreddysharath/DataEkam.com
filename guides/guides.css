@@ -1,0 +1,27 @@
+:root{--bg:#0f1115;--panel:#161922;--border:#2a2f3d;--text:#e8eaf0;--muted:#8d95a8;--blue:#4BB6E2;--ekam:#7FBBB6;--code:#1d212c}
+@media(prefers-color-scheme:light){:root{--bg:#f6f7f9;--panel:#fff;--border:#dfe3ea;--text:#1c2130;--muted:#5d667a;--blue:#1b86b5;--ekam:#3b8a84;--code:#eef1f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',Montserrat,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+a{color:var(--blue)}
+.site-head{border-bottom:1px solid var(--border);background:var(--panel)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
+.logo{height:26px}.brand .d{color:var(--blue)}.brand .e{color:var(--ekam)}
+.site-head nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:14px}
+.site-head nav a:hover{color:var(--text)}
+main{padding-top:22px;padding-bottom:30px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:6px}.crumbs a{color:var(--muted)}
+h1{font-size:30px;line-height:1.25;margin:8px 0 14px}
+h2{font-size:21px;margin:30px 0 8px;color:var(--ekam)}
+.lead{font-size:18px;color:var(--text);opacity:.92}
+p,li{margin:0 0 12px}ul,ol{padding-left:22px}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow:auto;border:1px solid var(--border)}pre code{padding:0;background:none}
+.cta{margin:34px 0 8px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.btn{display:inline-block;background:var(--ekam);color:#0f1115;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:600}
+.related{margin-top:26px}.related h2{font-size:17px}
+.cards{list-style:none;padding:0;display:grid;gap:12px}
+.cards a{display:block;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--text)}
+.cards a:hover{border-color:var(--ekam)}.cards span{display:block;color:var(--muted);font-size:14px;margin-top:4px;line-height:1.5}
+.site-foot{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font-size:14px}.site-foot a{color:var(--muted)}.site-foot .small{font-size:12px}
